@@ -1,0 +1,38 @@
+:root {
+  /* Background colors */
+  --bg-primary: #0d0f10;
+  --bg-sidebar: #17181c;
+  --bg-card: #1c1d21;
+  --bg-hover: #2a2b30;
+
+  /* Brand colors */
+  --primary: #a855f7;
+  --primary-light: #c084fc;
+  --primary-dark: #7e22ce;
+
+  --secondary: #10b981;
+  --secondary-light: #39f5a6;
+
+  /* Text colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  /* Status colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+
+  /* Border colors */
+  --border-color: #303137;
+
+  /* Chart colors */
+  --chart-background: #e9ddf9;
+  --chart-primary: #a855f7;
+  --chart-secondary: #10b981;
+
+  /* Glow effects */
+  --glow-primary: 0 0 20px rgb(168 85 247 / 35%);
+  --glow-secondary: 0 0 20px rgb(16 185 129 / 35%);
+}

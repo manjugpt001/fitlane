@@ -1,0 +1,35 @@
+
+/* Tailwind theme tokens backed by the variables above. */
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-default: var(--bg-primary);
+  --color-sidebar: var(--bg-sidebar);
+  --color-card-default: var(--bg-card);
+  --color-hover: var(--bg-hover);
+
+  --color-primary: var(--primary);
+  --color-primary-default: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary-default: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+
+  --color-heading: var(--text-primary);
+  --color-body: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-border: var(--border-color);
+
+  --color-chart-background: var(--chart-background);
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-secondary: var(--chart-secondary);
+
+  --shadow-glow-primary: var(--glow-primary);
+  --shadow-glow-secondary: var(--glow-secondary);
+}
+
+
