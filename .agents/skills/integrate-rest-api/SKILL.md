@@ -2,6 +2,24 @@
 
 Use this skill when connecting a feature to a REST endpoint.
 
+## Server folder
+
+Keep backend code separate from the React client under the repository-level `server/` folder:
+
+```text
+server/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── services/
+│   └── types/
+└── tests/
+```
+
+Do not add framework-specific runtime files until the backend stack is selected. Keep client request functions in the feature service module and server route handlers inside `server/src/routes/`.
+
 ## Workflow
 
 1. Inspect the project dependencies and existing service conventions before adding a client.
