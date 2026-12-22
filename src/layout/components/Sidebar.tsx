@@ -2,6 +2,8 @@ import { NavLink } from "react-router-dom";
 import {
     LayoutDashboard,
     Users,
+    UserRoundPlus,
+    CreditCard,
     CalendarDays,
     CircleDollarSign,
     ChartNoAxesColumn,
@@ -16,9 +18,19 @@ const menuItems = [
         icon: LayoutDashboard,
     },
     {
+        label: "Leads",
+        path: "/leads",
+        icon: UserRoundPlus,
+    },
+    {
         label: "Members",
         path: "/members",
         icon: Users,
+    },
+    {
+        label: "Plans",
+        path: "/plans",
+        icon: CreditCard,
     },
     {
         label: "Classes",

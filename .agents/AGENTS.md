@@ -17,6 +17,7 @@ Use the repository skills in `.agents/skills/` for task-specific work. Read the 
 - Prefer `bg-background`, `bg-sidebar`, `bg-hover`, `text-heading`, `text-body`, `text-primary`, `border-border`, and existing status utilities over hard-coded colors.
 - Add accessible labels to icon-only controls and use semantic landmarks.
 - Keep components focused; extract repeated data or behavior into a shared module or hook.
+- Follow component-wise separation for every new UI change. Keep page-level state, data loading, and feature orchestration in `src/features/<feature>/pages/`; move each meaningful visual unit or interaction into its own named component under `src/features/<feature>/components/` (for example, the Leads page uses separate `LeadCard`, `LeadFilter`, `LeadSearch`, and `LeadForm` components). Pass state and callbacks through typed props; do not reference page-local variables or handlers from a separate component. Before adding a component, inspect the nearest existing page and components and match their folder, export, prop, and styling patterns.
 - Run `npm run build` after implementation when dependencies and the environment are available.
 
 ## Layout conventions
