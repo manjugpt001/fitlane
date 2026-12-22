@@ -5,6 +5,8 @@ import { Header } from "./components/Header";
 const pageTitles: Record<string, string> = {
   "/": "Dashboard",
   "/members": "Members",
+  "/leads": "Leads",
+  "/plans": "Plans",
   "/classes": "Classes",
   "/revenue": "Revenue",
   "/reporting": "Reporting",

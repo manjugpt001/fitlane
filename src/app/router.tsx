@@ -3,6 +3,8 @@ import { AdminLayout } from "./../layout/AdminLayout"
 import { DashboardPage } from "../features/dashboard/pages/DashboardPage";
 import { MembersPage } from "../features/members/pages/MembersPage";
 import { ClassesPage } from "../features/classes/pages/ClassesPage";
+import { LeadsPage } from "../features/leads/pages/LeadsPage";
+import { PlansPage } from "../features/plans/pages/PlansPage";
 
 export const router = createBrowserRouter([
   {
@@ -14,8 +16,16 @@ export const router = createBrowserRouter([
         element: <DashboardPage />,
       },
       {
+        path: "leads",
+        element: <LeadsPage />,
+      },
+      {
         path: "members",
         element: <MembersPage />,
+      },
+      {
+        path: "plans",
+        element: <PlansPage />,
       },
       {
         path: "classes",
