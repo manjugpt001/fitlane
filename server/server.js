@@ -9,7 +9,6 @@ app.get('/', (req, res) => {
         name: 'priya',
         email: 'priya@gmail.com'
     })
-    // res.send('server is running')
 });
 
 app.post('/api/auth/register', (req, res) => {

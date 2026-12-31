@@ -44,9 +44,6 @@ function App() {
   }, [])
   return (
     <>
-      {isLoading ? 'loading' : ''}
-      <h1>Heelo {message?.name}</h1>
-      <p>{error}</p>
       <Register />
     </>
   )
