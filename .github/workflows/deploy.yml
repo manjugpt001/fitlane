@@ -1,4 +1,4 @@
-name: Deploy Gymmanagement
+name: Deploy Fitlane
 
 on:
   push:
