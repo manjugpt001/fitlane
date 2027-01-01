@@ -3,6 +3,8 @@ import './Register.css';
 
 export default function Register() {
     const [message, setMessage] = useState('');
+    const [nameError, setNameError] = useState('');
+    const [emailError, setEmailError] = useState('');
     const [formData, setFormData] = useState(
         {
             name: '',
@@ -14,10 +16,27 @@ export default function Register() {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }))
         setMessage('');
+        setNameError('');
+        setEmailError('');
     }
 
     const submitHandler = async (e) => {
         e.preventDefault();
+        if (!formData.name.trim()) {
+            setNameError("Name is required")
+            return;
+        }
+
+        if (!formData.email.trim()) {
+            setEmailError("Email is required")
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+            setEmailError("Please enter a valid email");
+            return;
+        }
+
         try {
             const res = await fetch('http://localhost:5001/api/auth/register', {
                 method: 'post',
@@ -75,14 +94,16 @@ export default function Register() {
                         <p>Start your membership in less than a minute.</p>
                     </div>
 
-                    <form onSubmit={submitHandler} className="register-form">
+                    <form onSubmit={submitHandler} className="register-form" noValidate>
                         <label htmlFor="register-name">Full name</label>
                         <div className="input-wrap">
                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                                 <path d="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
                             </svg>
-                            <input id="register-name" name="name" type="text" placeholder="Enter your full name" value={formData.name} onChange={formHandler} required />
+                            <input id="register-name" name="name" type="text" placeholder="Enter your full name" value={formData.name} onChange={formHandler} required aria-invalid={Boolean(nameError)} aria-describedby={nameError ? 'register-name-error' : undefined} />
                         </div>
+                        {nameError && <span id="register-name-error" className="text-red-700 text-xs" role="alert">{nameError}</span>}
+
 
                         <label htmlFor="register-email">Email address</label>
                         <div className="input-wrap">
@@ -91,6 +112,8 @@ export default function Register() {
                             </svg>
                             <input id="register-email" name="email" type="email" placeholder="you@example.com" value={formData.email} onChange={formHandler} required />
                         </div>
+                        {emailError && <span id="register-email-error" className="text-red-700 text-xs" role="alert">{emailError}</span>}
+
 
                         <button type="submit">Create account <span aria-hidden="true">→</span></button>
                     </form>
