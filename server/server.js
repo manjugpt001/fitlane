@@ -6,14 +6,30 @@ app.use(express.json());
 
 app.get('/', (req, res) => {
     res.json({
-        name: 'priya',
+        name: 'priyaa',
         email: 'priya@gmail.com'
     })
 });
 
 app.post('/api/auth/register', (req, res) => {
+    const { name, email } = req.body
+    if (!name?.trim()) {
+        return res.status(400).json({
+            messsage: "Name is required"
+        });
+    }
+    if (!email.trim()) {
+        return res.status(400).json({
+            messsage: "Email is required"
+        })
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return res.status(400).json({
+            messsage: "Please enter a valid email"
+        })
+    }
     console.log(req.body)
-    res.json({ success: false })
+    res.json({ success: true })
 })
 
 
