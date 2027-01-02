@@ -39,4 +39,36 @@ router.post('/register', validateAdmin, async (req, res) => {
     }
 });
 
+router.post('/login', async (req, res) => {
+    const { email, password } = req.body
+
+    if (!email || !password) {
+        return res.status(400).json({
+            message: "email and password are required"
+        })
+    }
+
+    const admin = await Admin.findOne({ email })
+
+    if (!admin) {
+        return res.status(401).json({
+            message: 'Invalid email or password'
+        })
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, admin.password)
+
+    if (!isPasswordValid) {
+        return res.status(401).json({
+            message: 'Invalid email or password'
+        })
+    }
+
+    return res.status(200).json({
+        message: 'Login Successfully'
+    })
+
+
+})
+
 module.exports = router;
