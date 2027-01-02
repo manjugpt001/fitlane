@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 
 import './App.css'
 import Register from './features/auth/pages/Register';
+import { Login } from './features/auth/pages/Login';
 
 function App() {
   const [message, setMessage] = useState(null)
