@@ -1,0 +1,46 @@
+.login-form {
+    gap: 9px;
+}
+
+.login-password-wrap input {
+    padding-right: 66px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    color: #648f53;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: #1e3a2b;
+    background: transparent;
+    transform: translateY(-50%);
+}
+
+.login-prompt {
+    margin: 28px 0 0;
+    color: #98a49b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.login-prompt a {
+    color: #567b45;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
